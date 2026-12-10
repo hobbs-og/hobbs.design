@@ -1,0 +1,19 @@
+/* base: what every component can lean on.
+   The page has no default margin. .visually-hidden hides text visually and
+   keeps it for screen readers. */
+
+body {
+  margin: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

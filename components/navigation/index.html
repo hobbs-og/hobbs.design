@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" data-brand="swiss" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>navigation</title>
+  <link rel="stylesheet" href="../../vendor/software/components/reset.css">
+  <link rel="stylesheet" href="../../vendor/software/fonts.css">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../../vendor/software/components/switch.css">
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="navigation.css">
+  <script src="../theme.js"></script>
+</head>
+<body>
+  <header class="navigation">
+    <div class="navigation__container">
+      <a class="navigation__logo" href="/"><span class="navigation__logo-name">hobbs.</span>design</a>
+      <nav class="navigation__links" aria-label="Primary">
+        <a href="/about/">ABOUT</a>
+        <a href="/work/" aria-current="page">WORK</a>
+        <a href="/contact/">CONTACT</a>
+        <a href="/resume/">RESUME</a>
+      </nav>
+      <div class="navigation__appended">
+        <label class="switch">
+          <span class="visually-hidden">Dark mode</span>
+          <input type="checkbox" role="switch" checked>
+        </label>
+        <button class="navigation__toggle" type="button" popovertarget="navigation-panel" aria-label="Menu">
+          <span class="navigation__toggle-icon" aria-hidden="true"><span class="navigation__toggle-bar"></span><span class="navigation__toggle-bar"></span><span class="navigation__toggle-bar"></span></span>
+        </button>
+      </div>
+    </div>
+    <div class="navigation__panel" id="navigation-panel" popover>
+      <nav class="navigation__panel-links" aria-label="Primary">
+        <a href="/about/">ABOUT</a>
+        <a href="/work/" aria-current="page">WORK</a>
+        <a href="/contact/">CONTACT</a>
+        <a href="/resume/">RESUME</a>
+      </nav>
+    </div>
+  </header>
+</body>
+</html>

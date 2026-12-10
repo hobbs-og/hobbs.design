@@ -1,0 +1,260 @@
+/* navigation: the bar across the top of every page.
+
+   <header class="navigation">
+     <div class="navigation__container">
+       <a class="navigation__logo" href="/">
+         <span class="navigation__logo-name">hobbs.</span>design
+       </a>
+       <nav class="navigation__links" aria-label="Primary">
+         <a href="/about/">ABOUT</a>
+         <a href="/work/" aria-current="page">WORK</a>
+       </nav>
+       <div class="navigation__appended">
+         <label class="switch">...</label>
+         <button class="navigation__toggle">...</button>
+       </div>
+     </div>
+   </header>
+
+   The header is the section, so it carries the section padding. The
+   container inside it carries the grid's gap and its min and max width.
+   Below 35em the links go away and the menu button takes their place.
+   The page marks its own link with aria-current="page". Nothing styles it.
+
+   Needs: base.css, software's reset.css, tokens.css, grid tokens,
+   dist/tokens.components.css. The switch comes from software's switch.css. */
+
+.navigation {
+  --navigation-panel-top: calc(var(--navigation-spacing-padding-y) * 2 + var(--spacing-48));
+  position: sticky;
+  inset-block-start: 0;
+  padding-inline: var(--section-padding);
+  background-color: var(--navigation-color-background-default);
+  backdrop-filter: blur(calc(var(--navigation-background-blur) / 2));
+}
+
+.navigation__container {
+  display: flex;
+  align-items: center;
+  gap: var(--container-gap-x);
+  inline-size: 100%;
+  min-inline-size: var(--container-min-width);
+  max-inline-size: var(--container-max-width);
+  margin-inline: auto;
+  padding-block: var(--navigation-spacing-padding-y);
+}
+
+/* Logo: "hobbs." in bold against "design" in medium, with a marker highlight
+   drawn as an inset shadow. Half the logo's size, in em, so it keeps its
+   proportion whatever the logo's size becomes. */
+
+.navigation__logo {
+  display: inline-block;
+  color: var(--navigation-color-content-logo-copy-default);
+  font-family: var(--typography-title-sm-font-family);
+  font-size: var(--typography-title-sm-font-size);
+  font-weight: var(--typography-title-sm-font-weight);
+  line-height: var(--typography-title-sm-line-height);
+  letter-spacing: var(--typography-title-sm-letter-spacing);
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: inset 0 -0.5em 0 var(--navigation-color-content-logo-accent-default);
+}
+
+.navigation__logo {
+  transition: color var(--motion-duration-sm);
+}
+
+.navigation__logo:hover {
+  color: var(--navigation-color-content-logo-copy-hover);
+}
+
+.navigation__logo-name {
+  font-weight: var(--typography-font-weight-700);
+}
+
+/* Links */
+
+.navigation__links {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--navigation-spacing-nav-links-gap);
+}
+
+.navigation__links a {
+  color: var(--navigation-color-content-nav-links-default);
+  font-family: var(--typography-meta-sm-font-family);
+  font-size: var(--typography-meta-sm-font-size);
+  font-weight: var(--typography-meta-sm-font-weight);
+  line-height: var(--typography-meta-sm-line-height);
+  letter-spacing: var(--typography-meta-sm-letter-spacing);
+  text-transform: var(--typography-meta-sm-text-transform);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.navigation__links a,
+.navigation__panel-links a {
+  transition: color var(--motion-duration-sm);
+}
+
+.navigation__links a:hover {
+  color: var(--navigation-color-content-nav-links-hover);
+}
+
+/* Appended: the switch on desktop, the menu button on mobile. */
+
+.navigation__appended {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--navigation-spacing-appended-gap);
+}
+
+.navigation__toggle {
+  display: none;
+  place-items: center;
+  min-inline-size: var(--spacing-48);
+  min-block-size: var(--spacing-48);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--navigation-color-content-nav-links-default);
+  cursor: pointer;
+}
+
+/* The icon is three bars. They stack in one cell and sit a step above and
+   below the middle. Open, the top and bottom bars meet in the middle and turn
+   into the two strokes of an X while the middle one fades. */
+
+.navigation__toggle-icon {
+  display: grid;
+  place-items: center;
+  inline-size: var(--spacing-24);
+  aspect-ratio: 1;
+}
+
+.navigation__toggle-bar {
+  grid-area: 1 / 1;
+  inline-size: 100%;
+  border-block-start: var(--spacing-2) solid currentColor;
+  border-radius: var(--border-radius-round);
+  transition: translate var(--motion-duration-sm), rotate var(--motion-duration-sm), opacity var(--motion-duration-sm);
+}
+
+.navigation__toggle-bar:nth-child(1) {
+  translate: 0 calc(var(--spacing-8) * -1);
+}
+
+.navigation__toggle-bar:nth-child(3) {
+  translate: 0 var(--spacing-8);
+}
+
+.navigation:has(.navigation__panel:popover-open) .navigation__toggle-bar:nth-child(1) {
+  translate: 0 0;
+  rotate: 45deg;
+}
+
+.navigation:has(.navigation__panel:popover-open) .navigation__toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.navigation:has(.navigation__panel:popover-open) .navigation__toggle-bar:nth-child(3) {
+  translate: 0 0;
+  rotate: -45deg;
+}
+
+/* Panel: the open menu on mobile. It is its own element and the bar stays
+   where it is. The menu button opens and closes it with popovertarget, and
+   the platform gives Escape and a click outside for closing, with no script.
+   The panel fills the screen below the bar and slides up from the bottom. It
+   holds only the links. */
+
+.navigation__panel {
+  inset: var(--navigation-panel-top) 0 0 0;
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: 0 var(--section-padding);
+  border: 0;
+  background-color: var(--navigation-color-background-nav-panel);
+  color: var(--navigation-color-content-nav-links-default);
+  translate: 0 100%;
+  transition:
+    translate var(--motion-duration-sm),
+    overlay var(--motion-duration-sm) allow-discrete,
+    display var(--motion-duration-sm) allow-discrete;
+}
+
+.navigation__panel:popover-open {
+  translate: 0 0;
+}
+
+@starting-style {
+  .navigation__panel:popover-open {
+    translate: 0 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navigation__logo,
+  .navigation__links a,
+  .navigation__panel-links a,
+  .navigation__toggle-bar,
+  .navigation__panel {
+    transition: none;
+  }
+}
+
+.navigation__panel-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--navigation-spacing-nav-links-gap);
+  padding-block: var(--section-padding);
+}
+
+.navigation__panel-links a {
+  color: var(--navigation-color-content-nav-links-default);
+  font-family: var(--typography-title-lg-font-family);
+  font-size: var(--typography-title-lg-font-size);
+  font-weight: var(--typography-title-lg-font-weight);
+  line-height: var(--typography-title-lg-line-height);
+  letter-spacing: var(--typography-title-lg-letter-spacing);
+  text-transform: var(--typography-title-lg-text-transform);
+  text-decoration: none;
+}
+
+.navigation__panel-links a:hover {
+  color: var(--navigation-color-content-nav-links-hover);
+}
+
+@media (width < 35em) {
+  .navigation__container {
+    min-inline-size: 0;
+  }
+
+  .navigation__links,
+  .navigation__appended .switch {
+    display: none;
+  }
+
+  .navigation__appended {
+    flex: 1;
+    justify-content: flex-end;
+  }
+
+  .navigation__toggle {
+    display: flex;
+  }
+}
+
+@media (width >= 35em) {
+  .navigation__panel {
+    display: none;
+  }
+}
