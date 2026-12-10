@@ -14,18 +14,49 @@
   --button-spacing-gap: var(--spacing-gap-sm);
   --button-spacing-padding-x: var(--spacing-padding-md);
   --button-spacing-padding-y: var(--spacing-padding-sm);
-  --case-hero-color-default-background-default: var(--color-background-surface);
-  --case-hero-color-inverse-lead-content-default: var(--color-content-subtitle-knockout);
-  --case-hero-color-inverse-meta-content-default: var(--color-content-subtitle-knockout);
-  --case-hero-color-inverse-title-content-default: var(--color-content-headline-knockout);
-  --case-hero-color-inverse-background-default: var(--color-background-knockout);
-  --case-hero-color-lead-content-default: var(--color-content-body);
-  --case-hero-color-meta-content-default: var(--color-content-subtle);
-  --case-hero-color-title-content-default: var(--color-content-headline);
+  --case-hero-color-content-headline: var(--color-content-headline);
+  --case-hero-color-content-subtitle: var(--color-content-subtitle);
+  --case-hero-color-content-supporting-text: var(--color-content-default);
   --case-hero-spacing-gap: var(--spacing-gap-lg);
   --case-hero-spacing-meta-gap: var(--spacing-gap-sm);
-  --case-hero-spacing-padding-x: var(--spacing-padding-xlg);
+  --case-hero-spacing-padding-x: var(--spacing-padding-3xlg);
   --case-hero-spacing-padding-y: var(--spacing-96);
+  --feature-row-color-content-headline: var(--color-content-headline);
+  --feature-row-color-content-supporting-text: var(--color-content-default);
+  --feature-row-color-figure-accent: var(--color-content-headline-brand);
+  --feature-row-spacing-gap-y-gap: var(--spacing-gap-3xlg);
+  --feature-row-spacing-headline-gap: var(--spacing-gap-sm);
+  --feature-row-spacing-mobile-content-gap: var(--spacing-gap-5xlg);
+  --hero-color-content-headline: var(--color-content-headline);
+  --hero-color-content-subheadline: var(--color-content-headline);
+  --hero-color-content-supporting-text: var(--color-content-body);
+  --hero-spacing-default: var(--hero-spacing-sm);
+  --hero-spacing-lg: var(--spacing-gap-lg);
+  --hero-spacing-md: var(--spacing-gap-md);
+  --hero-spacing-sm: var(--spacing-gap-sm);
+  --hyperlink-border-width-default: var(--border-width-default);
+  --hyperlink-color-border-default: var(--color-border-brand);
+  --hyperlink-color-content-default: var(--color-content-emphasized);
+  --hyperlink-color-content-hover: var(--color-role-light-content-brand);
+  --hyperlink-spacing-gap: var(--spacing-gap-md);
+  --meta-row-border-width-default: var(--border-width-default);
+  --meta-row-color-border-default: var(--color-role-dark-border-subtle);
+  --meta-row-color-content-label-chips: var(--color-content-headline);
+  --meta-row-color-content-label-onlight: var(--color-content-meta-dark);
+  --meta-row-color-content-label-primary: var(--color-content-headline-brand);
+  --meta-row-spacing-padding-top: var(--spacing-padding-lg);
+  --navigation-background-blur: var(--spacing-16);
+  --navigation-color-background-default: var(--color-background-default-blur);
+  --navigation-color-background-nav-panel: var(--color-background-default-blur);
+  --navigation-color-content-logo-accent-default: var(--color-background-highlight);
+  --navigation-color-content-logo-copy-default: var(--color-content-emphasized);
+  --navigation-color-content-logo-copy-hover: var(--color-content-accent);
+  --navigation-color-content-nav-links-default: var(--color-content-emphasized);
+  --navigation-color-content-nav-links-hover: var(--color-content-brand);
+  --navigation-spacing-appended-gap: var(--spacing-gap-sm);
+  --navigation-spacing-nav-links-gap: var(--container-gap-x);
+  --navigation-spacing-nav-panel-gap: var(--container-gap-y);
+  --navigation-spacing-padding-y: var(--spacing-padding-md);
   --project-row-color-body-content-default: var(--color-content-body);
   --project-row-color-cta-content-default: var(--color-content-link);
   --project-row-color-default-background-hover: var(--color-background-surface);
@@ -36,9 +67,9 @@
   --project-row-color-title-content-hover: var(--color-content-link);
   --project-row-spacing-body-gap: var(--spacing-gap-md);
   --project-row-spacing-content-gap: var(--spacing-gap-sm);
-  --project-row-spacing-gap: var(--spacing-gap-xlg);
-  --project-row-spacing-padding-x: var(--spacing-padding-xlg);
-  --project-row-spacing-padding-y: var(--spacing-padding-xlg);
+  --project-row-spacing-gap: var(--spacing-gap-3xlg);
+  --project-row-spacing-padding-x: var(--spacing-padding-3xlg);
+  --project-row-spacing-padding-y: var(--spacing-padding-3xlg);
   --sheet-border-radius: var(--border-radius-md);
   --sheet-color-chrome-background-default: var(--color-background-surface);
   --sheet-color-default-background-default: var(--color-background-default);
@@ -47,15 +78,15 @@
   --sheet-color-handle-background-default: var(--color-border-strong);
   --sheet-color-scrim-background-default: var(--color-background-knockout-translucent);
   --sheet-color-title-content-default: var(--color-content-headline);
-  --sheet-spacing-gap: var(--spacing-gap-lg);
-  --sheet-spacing-padding-x: var(--spacing-padding-lg);
-  --sheet-spacing-padding-y: var(--spacing-padding-lg);
+  --sheet-spacing-gap: var(--container-gap-x);
+  --sheet-spacing-padding-x: var(--section-padding);
+  --sheet-spacing-padding-y: var(--section-padding);
   --site-footer-color-default-border-default: var(--color-border-subtle);
   --site-footer-color-default-content-default: var(--color-content-body);
   --site-footer-color-link-content-default: var(--color-content-default);
   --site-footer-spacing-gap: var(--spacing-gap-lg);
-  --site-footer-spacing-padding-x: var(--spacing-padding-xlg);
-  --site-footer-spacing-padding-y: var(--spacing-padding-xlg);
+  --site-footer-spacing-padding-x: var(--spacing-padding-3xlg);
+  --site-footer-spacing-padding-y: var(--spacing-padding-3xlg);
   --site-nav-color-default-background-default: var(--color-background-default);
   --site-nav-color-default-border-default: var(--color-border-subtle);
   --site-nav-color-link-current-content-default: var(--color-content-headline);
@@ -67,19 +98,16 @@
   --site-nav-color-panel-background-default: var(--color-background-default);
   --site-nav-color-toggle-content-default: var(--color-content-default);
   --site-nav-spacing-links-gap: var(--spacing-32);
-  --site-nav-spacing-padding-x: var(--spacing-padding-xlg);
+  --site-nav-spacing-padding-x: var(--spacing-padding-3xlg);
   --site-nav-spacing-padding-y: var(--spacing-padding-lg);
   --site-nav-spacing-panel-gap: var(--spacing-32);
-  --stat-band-color-default-background-default: var(--color-background-subtle);
-  --stat-band-color-divider-border-default: var(--color-border-subtle);
-  --stat-band-color-rule-lead-border-default: var(--color-content-accent);
-  --stat-band-color-rule-trail-border-default: var(--color-background-knockout);
-  --stat-band-spacing-padding-x: var(--spacing-padding-xlg);
-  --stat-color-label-content-default: var(--color-content-subtle);
-  --stat-color-value-content-default: var(--color-content-headline);
-  --stat-spacing-gap: var(--spacing-gap-sm);
-  --stat-spacing-padding-x: var(--spacing-padding-lg);
-  --stat-spacing-padding-y: var(--spacing-32);
+  --stat-border-width-default: var(--border-width-default);
+  --stat-color-border-default: var(--color-role-light-border-subtle);
+  --stat-color-content-headline: var(--color-content-headline);
+  --stat-color-content-label: var(--color-role-light-content-subtle);
+  --stat-color-content-supporting-text: var(--color-role-light-content-default);
+  --stat-color-content-value: var(--color-content-eyebrow);
+  --stat-spacing-padding-x: var(--spacing-padding-3xlg);
   --xray-legend-border-radius: var(--border-radius-round);
   --xray-legend-color-default-background-default: var(--color-background-knockout);
   --xray-legend-color-default-content-default: var(--color-content-knockout);
@@ -107,4 +135,35 @@
   --xray-color-template-border-default: var(--color-content-xray-template);
   --xray-color-template-content-default: var(--color-content-xray-template);
   --xray-spacing-label-padding-x: var(--spacing-padding-sm);
+  --container-columns: 2;
+  --container-default-width: 23.4375rem;
+  --container-gap-x: var(--spacing-gap-lg);
+  --container-gap-y: var(--spacing-gap-lg);
+  --container-max-width: 35rem;
+  --container-min-width: 20rem;
+  --section-padding: var(--spacing-padding-lg);
+}
+
+@media (min-width: 35em) {
+  :root {
+    --container-columns: 8;
+    --container-default-width: 48rem;
+    --container-gap-x: var(--spacing-gap-lg);
+    --container-gap-y: var(--spacing-gap-lg);
+    --container-max-width: 60rem;
+    --container-min-width: 35rem;
+    --section-padding: var(--spacing-padding-lg);
+  }
+}
+
+@media (min-width: 60em) {
+  :root {
+    --container-columns: 12;
+    --container-default-width: 75rem;
+    --container-gap-x: var(--spacing-gap-3xlg);
+    --container-gap-y: var(--spacing-gap-3xlg);
+    --container-max-width: 100rem;
+    --container-min-width: 60rem;
+    --section-padding: var(--spacing-padding-3xlg);
+  }
 }

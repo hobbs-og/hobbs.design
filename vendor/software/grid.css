@@ -2,8 +2,8 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
-  gap: var(--container-gutter);
+  grid-template-columns: repeat(var(--container-columns), minmax(0, 1fr));
+  gap: var(--container-gap-x);
 }
 
 /* A span that lays its children on the parent grid's tracks. Gaps are inherited. */
@@ -29,7 +29,7 @@
   grid-column: 1 / -1;
 }
 
-/* Empty spacer elements only shift content on the large grid. */
+/* Empty spacer elements only shift content on the default grid. */
 @media (width < 60em) {
   :is(.grid, .subgrid) > :is(span, div):empty {
     display: none;
@@ -63,7 +63,34 @@
   }
 }
 
-/* large: 12 columns, spans as written. */
+/* large: 12 columns. */
+@media (min-width: 60em) {
+  .span-1,
+  .span-2,
+  .span-3,
+  .span-4 {
+    grid-column: span 3;
+  }
+
+  .span-5,
+  .span-6,
+  .span-7 {
+    grid-column: span 6;
+  }
+
+  .span-8,
+  .span-9,
+  .span-10,
+  .span-11 {
+    grid-column: span 9;
+  }
+
+  .span-12 {
+    grid-column: 1 / -1;
+  }
+}
+
+/* default: 12 columns, spans as written. */
 @media (min-width: 60em) {
   .span-1 {
     grid-column: span 1;
