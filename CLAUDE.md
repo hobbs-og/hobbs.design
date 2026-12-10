@@ -253,6 +253,21 @@ deploy key. There is no CI today.
 
 ---
 
+## The new build and its copy
+
+The portfolio is being rebuilt in order. Tokens first, then components, then
+pages, each made one at a time and built the same way.
+
+The words come from `docs/copy-draft-v2.md`. It follows the new layout in the
+index-story Figma, section by section. Pages use that copy as written. Don't
+rewrite it, shorten it or fill a gap with your own line. Anything in square
+brackets is a fact or a call only Mark can supply, so ask him.
+
+The draft ends after the work list, because the index-story frame does. Copy
+for anything past that point doesn't exist yet. Ask before writing it.
+
+---
+
 ## Open decisions — ask, don't assume
 
 - **Deploy strategy** is unsettled (cPanel vs. an SFTP Action vs. Netlify /
