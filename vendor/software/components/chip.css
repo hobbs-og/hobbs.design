@@ -1,0 +1,42 @@
+/* chip: a small uppercase label.
+   Types: default (outlined) and ghost (the text alone).
+
+   <span class="chip">Label</span>
+   <span class="chip chip--ghost">Label</span>
+
+   Ghost drops the background, border and padding, so it takes only the
+   room its text needs. It keeps the default's text color, and a product
+   can set another color on it, as the portfolio's meta-row does.
+
+   A type swaps custom properties, never rules.
+
+   Needs: reset.css, tokens.css */
+
+.chip {
+  --_bg: var(--chip-color-default-background-default);
+  --_text: var(--chip-color-default-content-default);
+  --_border: var(--chip-color-default-border-default);
+
+  display: inline-flex;
+  align-items: center;
+  padding: var(--chip-spacing-default-padding-y) var(--chip-spacing-default-padding-x);
+  border: var(--chip-border-width-default) solid var(--_border);
+  border-radius: var(--chip-border-radius-default);
+  background: var(--_bg);
+  color: var(--_text);
+  font-family: var(--typography-meta-sm-font-family);
+  font-size: var(--typography-meta-sm-font-size);
+  font-weight: var(--typography-meta-sm-font-weight);
+  line-height: var(--typography-meta-sm-line-height);
+  letter-spacing: var(--typography-meta-sm-letter-spacing);
+  text-transform: var(--typography-meta-sm-text-transform);
+  white-space: nowrap;
+}
+
+.chip--ghost {
+  --_bg: transparent;
+  --_border: transparent;
+
+  padding: 0;
+  border-width: 0;
+}

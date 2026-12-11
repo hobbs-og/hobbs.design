@@ -1,0 +1,44 @@
+/* meta-row: a ruled row of small uppercase labels. The primary label sits at
+   the start and the chips sit at the end. It is a subcomponent of the hero.
+
+   <div class="meta-row">
+     <span class="chip chip--ghost meta-row__label">Label</span>
+     <ul class="meta-row__chips">
+       <li class="chip chip--ghost meta-row__chip">Discipline</li>
+       <li class="chip chip--ghost meta-row__chip">Discipline</li>
+     </ul>
+   </div>
+
+   Either side can be left out. A row with only chips keeps them at the end.
+   The rule above the row is the row's own top border. The label and
+   the chips are software's ghost chip. The row only sets their color.
+
+   Needs: base.css, software's reset.css and chip.css, tokens.css,
+   dist/tokens.components.css. */
+
+.meta-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-block-start: var(--meta-row-spacing-padding-top);
+  border-block-start: var(--meta-row-border-width-default) solid var(--meta-row-color-border-default);
+}
+
+.meta-row .meta-row__label {
+  color: var(--meta-row-color-content-label-primary);
+}
+
+.meta-row__chips {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-gap-3xlg);
+  margin: 0;
+  margin-inline-start: auto;
+  padding: 0;
+  list-style: none;
+}
+
+.meta-row .meta-row__chip {
+  color: var(--meta-row-color-content-label-chips);
+}

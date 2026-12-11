@@ -1,9 +1,12 @@
 /* base: what every component can lean on.
-   The page has no default margin. .visually-hidden hides text visually and
+   The page has no default margin and takes the theme's background, so a
+   component's light or dark text is read against the right color.
+   .visually-hidden hides text visually and
    keeps it for screen readers. */
 
 body {
   margin: 0;
+  background-color: var(--color-background-default);
 }
 
 .visually-hidden {

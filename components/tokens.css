@@ -13,6 +13,8 @@
   --color-content-accent: var(--color-role-light-content-accent);
   --color-content-brand: var(--color-role-light-content-brand);
   --color-content-emphasized: var(--color-role-light-content-emphasized);
+  --color-content-headline: var(--color-role-light-content-headline);
+  --color-content-headline-brand: var(--color-role-light-content-headline-brand);
   --motion-duration-sm: 240ms;
   --spacing-12: 0.75rem;
   --spacing-16: 1rem;
@@ -73,9 +75,12 @@
   --color-role-dark-background-default: #0d0f16;
   --color-role-dark-background-highlight: var(--color-brand-highlight);
   --color-role-dark-border-strong: #6f7078;
+  --color-role-dark-border-subtle: #42454e;
   --color-role-dark-content-accent: var(--color-brand-primary-400);
   --color-role-dark-content-brand: var(--color-brand-primary-400);
   --color-role-dark-content-emphasized: #f3f4f4;
+  --color-role-dark-content-headline: #f3f4f4;
+  --color-role-dark-content-headline-brand: var(--color-brand-primary-400);
   --color-role-light-background-default: #ffffff;
   --color-role-light-background-default-blur: #ffffffe6;
   --color-role-light-background-highlight: var(--color-brand-highlight);
@@ -83,6 +88,8 @@
   --color-role-light-content-accent: var(--color-brand-default);
   --color-role-light-content-brand: var(--color-brand-default);
   --color-role-light-content-emphasized: #0d0f16;
+  --color-role-light-content-headline: #0d0f16;
+  --color-role-light-content-headline-brand: var(--color-brand-default);
   --color-transparency-navigation-light-90: #ffffffe6;
   --typography-font-family-base: var(--typography-font-family-inter);
   --typography-font-family-headline: var(--typography-font-family-inter);
@@ -121,6 +128,8 @@
     --color-content-accent: var(--color-role-dark-content-accent);
     --color-content-brand: var(--color-role-dark-content-brand);
     --color-content-emphasized: var(--color-role-dark-content-emphasized);
+    --color-content-headline: var(--color-role-dark-content-headline);
+    --color-content-headline-brand: var(--color-role-dark-content-headline-brand);
   }
 }
 
@@ -132,6 +141,8 @@
   --color-content-accent: var(--color-role-dark-content-accent);
   --color-content-brand: var(--color-role-dark-content-brand);
   --color-content-emphasized: var(--color-role-dark-content-emphasized);
+  --color-content-headline: var(--color-role-dark-content-headline);
+  --color-content-headline-brand: var(--color-role-dark-content-headline-brand);
 }
 
 [data-brand="rhinestone"] {
@@ -156,15 +167,20 @@
   --color-brand-primary-600: #b82206;
   --color-role-dark-background-default: #0f0f0f;
   --color-role-dark-border-strong: #ededea;
+  --color-role-dark-border-subtle: #383838;
   --color-role-dark-content-accent: #e96149;
   --color-role-dark-content-brand: #e96149;
   --color-role-dark-content-emphasized: #ededea;
+  --color-role-dark-content-headline: #ededea;
+  --color-role-dark-content-headline-brand: #e96149;
   --color-role-light-background-default: #f8f8f8;
   --color-role-light-background-default-blur: var(--color-transparency-navigation-light-90);
   --color-role-light-border-strong: #0f0f0f;
   --color-role-light-content-accent: var(--color-brand-primary-550);
   --color-role-light-content-brand: var(--color-brand-primary-550);
   --color-role-light-content-emphasized: #0f0f0f;
+  --color-role-light-content-headline: #0f0f0f;
+  --color-role-light-content-headline-brand: var(--color-brand-primary-500);
   --color-transparency-navigation-light-90: #f8f8f8e6;
   --typography-font-family-base: var(--typography-font-family-neue-haas-text);
   --typography-font-family-headline: var(--typography-font-family-neue-haas-text);
@@ -177,6 +193,11 @@
 :root,
 [data-theme],
 [data-brand] {
+  --meta-row-border-width-default: var(--border-width-default);
+  --meta-row-color-border-default: var(--color-role-dark-border-subtle);
+  --meta-row-color-content-label-chips: var(--color-content-headline);
+  --meta-row-color-content-label-primary: var(--color-content-headline-brand);
+  --meta-row-spacing-padding-top: var(--spacing-padding-lg);
   --navigation-background-blur: var(--spacing-16);
   --navigation-color-background-default: var(--color-background-default-blur);
   --navigation-color-background-nav-panel: var(--color-background-default-blur);
