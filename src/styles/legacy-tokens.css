@@ -220,4 +220,8 @@
 
   /* ---- referenced directly by one rule ---- */
   --space-3xs: var(--spacing-4);
+
+  /* Dropped from the portfolio-components export; the old case pages still
+     read it. */
+  --case-hero-spacing-padding-y: var(--spacing-96);
 }

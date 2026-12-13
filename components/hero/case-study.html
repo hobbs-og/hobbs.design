@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" data-brand="swiss" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>hero, case study</title>
+  <link rel="stylesheet" href="../../vendor/software/components/reset.css">
+  <link rel="stylesheet" href="../../vendor/software/fonts.css">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../../vendor/software/components/switch.css">
+  <link rel="stylesheet" href="../../vendor/software/components/chip.css">
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="../navigation/navigation.css">
+  <link rel="stylesheet" href="../meta-row/meta-row.css">
+  <link rel="stylesheet" href="../heading/heading.css">
+  <link rel="stylesheet" href="../devices/devices.css">
+  <link rel="stylesheet" href="hero.css">
+  <script src="../theme.js"></script>
+</head>
+<body>
+  <header class="navigation">
+    <div class="navigation__container">
+      <a class="navigation__logo" href="/"><span class="navigation__logo-name">hobbs.</span>design</a>
+      <nav class="navigation__links" aria-label="Primary">
+        <a href="/about/">ABOUT</a>
+        <a href="/work/">WORK</a>
+        <a href="/contact/">CONTACT</a>
+        <a href="/resume/">RESUME</a>
+      </nav>
+      <div class="navigation__appended">
+        <label class="switch">
+          <span class="visually-hidden">Dark mode</span>
+          <input type="checkbox" role="switch" checked>
+        </label>
+        <button class="navigation__toggle" type="button" popovertarget="navigation-panel" aria-label="Menu">
+          <span class="navigation__toggle-icon" aria-hidden="true"><span class="navigation__toggle-bar"></span><span class="navigation__toggle-bar"></span><span class="navigation__toggle-bar"></span></span>
+        </button>
+      </div>
+    </div>
+    <div class="navigation__panel" id="navigation-panel" popover>
+      <nav class="navigation__panel-links" aria-label="Primary">
+        <a href="/about/">ABOUT</a>
+        <a href="/work/">WORK</a>
+        <a href="/contact/">CONTACT</a>
+        <a href="/resume/">RESUME</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero hero--case-study">
+      <div class="hero__container">
+        <div class="hero__intro">
+          <p class="hero__label">Bullhorn</p>
+          <div class="heading heading--hero-case-study">
+            <h1 class="heading__headline">A decision should only be made once</h1>
+            <p class="heading__supporting-text">Bullhorn brought me in for three months to update how its applicant tracking system looked, across the whole platform. The candidate record and the candidate list came first, because recruiters use them most.</p>
+          </div>
+        </div>
+        <dl class="hero__meta">
+          <div class="hero__fact">
+            <dt>Focus</dt>
+            <dd>Design tokens</dd>
+            <dd>Component library</dd>
+          </div>
+          <div class="hero__fact">
+            <dt>Scope</dt>
+            <dd>Full platform</dd>
+            <dd>500+ components</dd>
+          </div>
+          <div class="hero__fact">
+            <dt>Context</dt>
+            <dd>Three-month contract engagement</dd>
+          </div>
+        </dl>
+        <div class="hero__devices">
+          <div class="devices devices--laptop-pair">
+            <img class="devices__layer" src="../../images/Education/devices/macbook-toc.png" alt="McGraw Hill table of contents on a laptop" width="4022" height="2342">
+            <img class="devices__layer" src="../../images/Education/devices/macbook-lesson.png" alt="McGraw Hill lesson on a laptop" width="4022" height="2342">
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,169 @@
+/* devices: a layered group of screens. Layers are placed and sized as a share
+   of the group, so the composition holds at any width.
+
+   <div class="devices devices--collage">
+     <img class="devices__layer" …>   laptop
+     <img class="devices__layer" …>   phone, front left
+     <img class="devices__layer" …>   tablet
+     <img class="devices__layer" …>   phone
+     <img class="devices__layer" …>   phone
+   </div>
+
+   <div class="devices devices--laptop-pair">  two laptops  </div>
+
+   The collage is drawn in luminosity, so it takes its color from whatever is
+   behind it: orange over the stripe, gray on the dark page. Nothing between a
+   layer and the page may set opacity, transform, filter or z-index, or the
+   blend stops at that element.
+
+   Motion, only when the reader hasn't asked for less of it:
+   - float: every layer drifts a few pixels on its own clock
+   - depth: where the browser has scroll timelines, nearer layers move
+     further as the page scrolls
+   The numbers on each layer are starting points, to be tuned by eye.
+
+   Needs: base.css, software's reset.css, tokens.css.
+
+   Easter egg: every motion ratio is a multiple of 8, written like the size
+   scale. A nod to the 8px grid and to atomic design. */
+
+.devices {
+  position: relative;
+}
+
+/* The composition is the one place an image gets a width. */
+
+.devices__layer {
+  position: absolute;
+}
+
+/* --float-x and --float-y: how far it drifts each way.
+   --float-time: one pass, in multiples of the longest motion duration.
+   --float-start: where in that pass it begins, so no two move together.
+   --depth: 1 is furthest back. */
+
+.devices--collage {
+  aspect-ratio: 1172 / 626;
+}
+
+.devices--collage .devices__layer {
+  mix-blend-mode: luminosity;
+}
+
+.devices--collage .devices__layer:nth-child(1) {
+  inset-inline-start: 0;
+  inset-block-start: 7.99%;
+  inline-size: 83.62%;
+  --depth: 0.80;
+  --float-x: var(--spacing-2);
+  --float-y: var(--spacing-4);
+  --float-time: 17.60;
+  --float-start: 0;
+}
+
+.devices--collage .devices__layer:nth-child(2) {
+  inset-inline-start: 0;
+  inset-block-start: 41.21%;
+  inline-size: 16.13%;
+  --depth: 3.20;
+  --float-x: var(--spacing-4);
+  --float-y: var(--spacing-8);
+  --float-time: 11.20;
+  --float-start: 4.00;
+}
+
+.devices--collage .devices__layer:nth-child(3) {
+  inset-inline-start: 62.29%;
+  inset-block-start: 0;
+  inline-size: 37.71%;
+  --depth: 1.60;
+  --float-x: var(--spacing-4);
+  --float-y: var(--spacing-4);
+  --float-time: 15.20;
+  --float-start: 8.80;
+}
+
+.devices--collage .devices__layer:nth-child(4) {
+  inset-inline-start: 28.75%;
+  inset-block-start: 17.09%;
+  inline-size: 19.28%;
+  --depth: 2.40;
+  --float-x: var(--spacing-2);
+  --float-y: var(--spacing-8);
+  --float-time: 12.80;
+  --float-start: 7.20;
+}
+
+.devices--collage .devices__layer:nth-child(5) {
+  inset-inline-start: 53.5%;
+  inset-block-start: 24.12%;
+  inline-size: 16.64%;
+  --depth: 2.40;
+  --float-x: var(--spacing-4);
+  --float-y: var(--spacing-4);
+  --float-time: 12.00;
+  --float-start: 2.40;
+}
+
+.devices--laptop-pair {
+  aspect-ratio: 648 / 383;
+}
+
+.devices--laptop-pair .devices__layer:nth-child(1) {
+  inset-inline-start: 0;
+  inset-block-start: 0;
+  inline-size: 75.15%;
+  --depth: 0.80;
+  --float-x: var(--spacing-2);
+  --float-y: var(--spacing-4);
+  --float-time: 16.80;
+  --float-start: 0;
+}
+
+.devices--laptop-pair .devices__layer:nth-child(2) {
+  inset-inline-start: 16.98%;
+  inset-block-start: 16.71%;
+  inline-size: 83.02%;
+  --depth: 1.60;
+  --float-x: var(--spacing-4);
+  --float-y: var(--spacing-4);
+  --float-time: 12.80;
+  --float-start: 5.60;
+}
+
+/* Float uses transform and depth uses translate, so the two add up. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .devices__layer {
+    animation: devices-float calc(var(--motion-duration-xxlg) * var(--float-time)) ease-in-out infinite alternate;
+    animation-delay: calc(var(--motion-duration-xxlg) * var(--float-start) * -1);
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .devices__layer {
+      animation:
+        devices-float calc(var(--motion-duration-xxlg) * var(--float-time)) ease-in-out infinite alternate,
+        devices-depth linear both;
+      animation-delay:
+        calc(var(--motion-duration-xxlg) * var(--float-start) * -1),
+        0s;
+      animation-timeline: auto, scroll(root);
+      animation-range: normal, 0 100vh;
+    }
+  }
+}
+
+@keyframes devices-float {
+  from {
+    transform: translate(calc(var(--float-x) * -1), calc(var(--float-y) * -1));
+  }
+  to {
+    transform: translate(var(--float-x), var(--float-y));
+  }
+}
+
+@keyframes devices-depth {
+  to {
+    translate: 0 calc(var(--spacing-32) * var(--depth));
+  }
+}

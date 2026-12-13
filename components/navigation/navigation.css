@@ -28,7 +28,10 @@
   --navigation-panel-top: calc(var(--navigation-spacing-padding-y) * 2 + var(--spacing-48));
   position: sticky;
   inset-block-start: 0;
-  padding-inline: var(--section-padding);
+  /* Above the page's floating and blurred layers, which would otherwise
+     paint over it because they come later. */
+  z-index: 1;
+  padding-inline: var(--section-padding-x);
   background-color: var(--navigation-color-background-default);
   backdrop-filter: blur(calc(var(--navigation-background-blur) / 2));
 }
@@ -38,7 +41,7 @@
   align-items: center;
   gap: var(--container-gap-x);
   inline-size: 100%;
-  min-inline-size: var(--container-min-width);
+  min-inline-size: min(var(--container-min-width), 100%);
   max-inline-size: var(--container-max-width);
   margin-inline: auto;
   padding-block: var(--navigation-spacing-padding-y);
@@ -51,11 +54,8 @@
 .navigation__logo {
   display: inline-block;
   color: var(--navigation-color-content-logo-copy-default);
-  font-family: var(--typography-title-sm-font-family);
-  font-size: var(--typography-title-sm-font-size);
-  font-weight: var(--typography-title-sm-font-weight);
-  line-height: var(--typography-title-sm-line-height);
-  letter-spacing: var(--typography-title-sm-letter-spacing);
+  font: var(--title-sm);
+  letter-spacing: var(--title-sm-tracking);
   text-decoration: none;
   white-space: nowrap;
   box-shadow: inset 0 -0.5em 0 var(--navigation-color-content-logo-accent-default);
@@ -85,12 +85,9 @@
 
 .navigation__links a {
   color: var(--navigation-color-content-nav-links-default);
-  font-family: var(--typography-meta-sm-font-family);
-  font-size: var(--typography-meta-sm-font-size);
-  font-weight: var(--typography-meta-sm-font-weight);
-  line-height: var(--typography-meta-sm-line-height);
-  letter-spacing: var(--typography-meta-sm-letter-spacing);
-  text-transform: var(--typography-meta-sm-text-transform);
+  font: var(--meta-sm);
+  letter-spacing: var(--meta-sm-tracking);
+  text-transform: var(--meta-sm-case);
   text-decoration: none;
   white-space: nowrap;
 }
@@ -179,7 +176,7 @@
   max-inline-size: none;
   max-block-size: none;
   margin: 0;
-  padding: 0 var(--section-padding);
+  padding: 0 var(--section-padding-x);
   border: 0;
   background-color: var(--navigation-color-background-nav-panel);
   color: var(--navigation-color-content-nav-links-default);
@@ -215,17 +212,13 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--navigation-spacing-nav-links-gap);
-  padding-block: var(--section-padding);
+  padding-block: var(--section-padding-x);
 }
 
 .navigation__panel-links a {
   color: var(--navigation-color-content-nav-links-default);
-  font-family: var(--typography-title-lg-font-family);
-  font-size: var(--typography-title-lg-font-size);
-  font-weight: var(--typography-title-lg-font-weight);
-  line-height: var(--typography-title-lg-line-height);
-  letter-spacing: var(--typography-title-lg-letter-spacing);
-  text-transform: var(--typography-title-lg-text-transform);
+  font: var(--title-lg);
+  letter-spacing: var(--title-lg-tracking);
   text-decoration: none;
 }
 

@@ -33,7 +33,7 @@ const flatten = (node, path = [], out = []) => {
   }
   return out;
 };
-const declarations = (tree) => flatten(tree).map(([path, token]) => `  --${path.join('-')}: ${cssValue(path, token)};`);
+const declarations = (tree) => flatten(tree).filter(([, token]) => token.$type !== 'string').map(([path, token]) => `  --${path.join('-')}: ${cssValue(path, token)};`);
 
 const files = readdirSync(dir).filter((f) => f.endsWith('.json')).sort();
 const read = (f) => JSON.parse(readFileSync(join(dir, f), 'utf8'));

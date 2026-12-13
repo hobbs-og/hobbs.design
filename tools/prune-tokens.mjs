@@ -3,7 +3,10 @@
 // Everything else in the vendored token files stays out of the new build.
 //
 // Reads:  components/**/*.css (not tokens.css), vendor/software/components/switch.css
-// From:   vendor/software/tokens.css, dist/tokens.components.css
+// From:   vendor/software-next/tokens.css, dist/tokens.components.css
+//
+// software-next is the shared tokens built from the hobbs-og/software sync
+// that isn't released yet. The live pages stay on vendor/software until it is.
 // Keeps every brand, theme and grid-mode block a needed property appears in,
 // so the output follows the same cascade as the sources.
 import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
@@ -19,7 +22,7 @@ const walk = (dir) => readdirSync(dir).flatMap((f) => {
 });
 
 const usedFiles = [...walk(join(root, 'components')), join(root, 'vendor/software/components/switch.css')];
-const sources = ['vendor/software/tokens.css', 'dist/tokens.components.css'];
+const sources = ['vendor/software-next/tokens.css', 'dist/tokens.components.css'];
 
 const parse = (css) => {
   const s = strip(css);
@@ -46,6 +49,28 @@ const parse = (css) => {
 };
 
 const trees = sources.map((f) => parse(readFileSync(join(root, f), 'utf8')));
+
+// One variable per type role, so a component writes `font: var(--meta-sm)`.
+// Tracking and case can't go inside `font`, so they keep their own. A role
+// only gets -case if some brand or mode changes its case; otherwise text is
+// normal case without saying so.
+const typeParts = new Set(trees.flatMap(function names(n) { return [...n.decls.map(([p]) => p), ...n.kids.flatMap(names)]; }));
+const roles = [...typeParts].map((p) => p.match(/^--typography-(.+)-font-size$/)?.[1])
+  .filter((r) => r && ['font-family', 'font-weight', 'line-height'].every((part) => typeParts.has(`--typography-${r}-${part}`)));
+const values = new Map();
+for (const [p, v] of trees.flatMap(function all(n) { return [...n.decls, ...n.kids.flatMap(all)]; })) values.set(p, [...(values.get(p) ?? []), v]);
+const changesCase = (value) => {
+  const ref = value.match(/^var\((--[\w-]+)\)$/)?.[1];
+  return ref ? (values.get(ref) ?? []).some(changesCase) : value !== 'none';
+};
+const part = (role, name) => `var(--typography-${role}-${name})`;
+const shorthands = roles.sort().map((r) => [
+  `--${r}: ${part(r, 'font-weight')} ${part(r, 'font-size')} / ${part(r, 'line-height')} ${part(r, 'font-family')};`,
+  typeParts.has(`--typography-${r}-letter-spacing`) && `--${r}-tracking: ${part(r, 'letter-spacing')};`,
+  (values.get(`--typography-${r}-text-transform`) ?? []).some(changesCase) && `--${r}-case: ${part(r, 'text-transform')};`,
+].filter(Boolean).join(' '));
+// On [data-brand], where the parts themselves are declared.
+trees.push(parse(`[data-brand] { ${shorthands.join(' ')} }`));
 const everyDecl = (node) => [...node.decls, ...node.kids.flatMap(everyDecl)];
 const decls = trees.flatMap(everyDecl);
 

@@ -1,0 +1,103 @@
+/* background: the orange wedge behind a whole page. Its angle is on screen at
+   every scroll position, showing through anything see-through.
+
+   <html class="background background--index">
+
+   Its edge is 45 degrees. It starts at the right edge of the screen at each
+   breakpoint's height, then climbs slowly as the page scrolls, easing
+   off as it goes. From 60em it starts at the very top, so its edge keeps
+   sliding up past it. When the screen gets
+   narrower than the width it was drawn at, it holds its place and runs off the
+   right edge. Text scrolls away far faster than the wedge climbs, so the hero
+   text never ends up under it.
+
+   It is a fixed layer, because iPhones ignore background-attachment: fixed.
+   All its movement stops for readers who ask for less motion. Browsers without
+   scroll timelines drift it sideways but don't climb.
+
+   Needs: tokens.css, base.css. */
+
+/* --wedge-top: how far down the edge starts. --wedge-frame: the width it was
+   drawn at. Both are Figma geometry. --wedge-climb: how far up it has moved by
+   the bottom of the page, to be tuned by eye. Phones climb less, or the
+   angle would leave the screen. --wedge-drift:
+   how far it floats sideways.
+
+   Two layers make the shape: a square split corner to corner for the slope,
+   and a plain fill under it. The box starts a drift off the left edge, so
+   floating never opens a gap. */
+
+.background--index {
+  --wedge-top: 42.5625rem;
+  --wedge-frame: 23.4375rem;
+  --wedge-climb: calc(var(--wedge-top) * 1.20);
+}
+
+.background--index::before {
+  --wedge-drift: var(--spacing-8);
+  --wedge-side: calc(max(100vw, var(--wedge-frame)) + var(--wedge-drift));
+  --wedge-fill: var(--color-content-headline-brand);
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  inset-inline-start: calc(var(--wedge-drift) * -1);
+  /* Longer than the screen, so climbing never shows its end. */
+  inset-block-end: -100lvh;
+  background-image:
+    linear-gradient(to bottom right, transparent 50%, var(--wedge-fill) 50%),
+    linear-gradient(var(--wedge-fill), var(--wedge-fill));
+  background-repeat: no-repeat;
+  background-size:
+    var(--wedge-side) var(--wedge-side),
+    100% 100%;
+  background-position:
+    0 var(--wedge-top),
+    0 calc(var(--wedge-top) + var(--wedge-side) - 1px);
+}
+
+@media (min-width: 35em) {
+  .background--index {
+    --wedge-top: 29.125rem;
+    --wedge-frame: 48rem;
+    --wedge-climb: calc(var(--wedge-top) * 1.60);
+  }
+}
+
+@media (min-width: 60em) {
+  .background--index {
+    --wedge-top: 0rem;
+    --wedge-frame: 90rem;
+    /* The same distance as the tablet size, so it moves at the same pace. */
+    --wedge-climb: calc(29.125rem * 1.60);
+  }
+}
+
+/* Drift uses transform and the climb uses translate, so the two add up. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .background--index::before {
+    animation: background-drift calc(var(--motion-duration-xxlg) * 16) ease-in-out infinite alternate;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .background--index::before {
+      animation:
+        background-drift calc(var(--motion-duration-xxlg) * 16) ease-in-out infinite alternate,
+        background-climb ease-out both;
+      animation-timeline: auto, scroll(root);
+    }
+  }
+}
+
+@keyframes background-drift {
+  to {
+    transform: translateX(var(--wedge-drift));
+  }
+}
+
+@keyframes background-climb {
+  to {
+    translate: 0 calc(var(--wedge-climb) * -1);
+  }
+}
