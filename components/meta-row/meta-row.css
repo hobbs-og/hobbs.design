@@ -10,8 +10,8 @@
    </div>
 
    Either side can be left out. A row with only chips keeps them at the end.
-   Below 35em the label and the chips take half the row each, and chips that
-   don't fit side by side stack against the end.
+   The label keeps its own width and the chips take what's left, off the page
+   grid. Chips that don't fit side by side stack against the end.
    The rule above the row is the row's own top border. The label and
    the chips are software's ghost chip. The row only sets their color.
 
@@ -47,22 +47,10 @@
   color: var(--meta-row-color-content-label-chips);
 }
 
-/* Two equal columns. A chip longer than its column breaks onto a second
-   line, so it can't run into the label. */
+/* The chips sit closer together on a narrow screen. */
 
 @media (width < 35em) {
-  .meta-row {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .meta-row__chips {
-    grid-column: 2;
     column-gap: var(--container-gap-x);
-  }
-
-  .meta-row .meta-row__chip {
-    text-align: end;
-    white-space: normal;
   }
 }
