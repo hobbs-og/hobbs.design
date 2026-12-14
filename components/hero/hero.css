@@ -48,6 +48,8 @@
   --hero-drift: var(--spacing-8);
   position: relative;
   overflow-x: clip;
+  /* So the scrim can measure the hero's width in cqi. */
+  container-type: inline-size;
 }
 
 .hero--index .hero__container {
@@ -56,15 +58,27 @@
   gap: var(--hero-spacing-gap-y);
 }
 
+/* Its left edge follows the wedge and stops growing when the wedge does.
+   --scrim-share: how much of that width it covers. --scrim-run: the extra
+   that carries its slope on to the right edge of the screen, so it never
+   turns flat. */
 .hero--index::after {
+  --scrim-share: 0.64;
+  --scrim-size: calc(min(100cqi, var(--wedge-max)) * var(--scrim-share) + var(--hero-drift));
+  --scrim-run: max(0px, (100cqi - var(--wedge-max)) / 2);
   content: "";
   position: absolute;
   inset-inline-end: calc(var(--hero-drift) * -1);
   inset-block-end: 0;
-  inline-size: calc(64% + var(--hero-drift));
+  inline-size: calc(var(--scrim-size) + var(--scrim-run));
   aspect-ratio: 1;
   background-color: var(--hero-color-background-accent);
-  clip-path: polygon(100% 0, 100% 100%, 0 100%, 54.93% 45.58%);
+  clip-path: polygon(
+    100% 0,
+    100% 100%,
+    0 100%,
+    calc(var(--scrim-size) * 0.5493) calc(100% - var(--scrim-size) * 0.5442)
+  );
   pointer-events: none;
 }
 
@@ -110,7 +124,7 @@
 
 @media (min-width: 35em) {
   .hero--index::after {
-    inline-size: calc(36.33% + var(--hero-drift));
+    --scrim-share: 0.3633;
   }
 
   .hero__figure .devices--collage {
@@ -128,7 +142,7 @@
 
 @media (min-width: 60em) {
   .hero--index::after {
-    inline-size: calc(56.25% + var(--hero-drift));
+    --scrim-share: 0.5625;
   }
 
   /* Starts a column in and stops short of the far edge. */
