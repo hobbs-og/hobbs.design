@@ -60,7 +60,7 @@
     },
     "gap-y": {
       "$type": "dimension",
-      "$value": "{spacing.gap.3xlg}",
+      "$value": "{spacing.gap.lg}",
       "$extensions": {
         "com.figma": {
           "variableId": "VariableID:162:1817",
@@ -108,6 +108,20 @@
     }
   },
   "section": {
+    "gap-y": {
+      "$type": "dimension",
+      "$value": "{spacing.gap.3xlg}",
+      "$extensions": {
+        "com.figma": {
+          "variableId": "VariableID:293:2954",
+          "collection": "Tier 3 | portfolio-grid",
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    },
     "padding-x": {
       "$type": "dimension",
       "$value": "{spacing.padding.3xlg}",

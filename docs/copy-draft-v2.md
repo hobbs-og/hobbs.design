@@ -60,7 +60,7 @@ stays empty. No invented numbers.
 **Lead:** Bullhorn wanted a new look for its recruiting platform. I started with the smallest pieces, where one very small change can have a huge impact.
 
 **Stat label:** Initial adoption
-**Stat value:** 2 engineering teams
+**Stat value:** Two Teams
 
 **Text headline:** A new look for Bullhorn's whole platform, with over 500 components behind it.
 

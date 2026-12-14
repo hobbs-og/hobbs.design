@@ -1,0 +1,95 @@
+/* feature: one piece of work on a page. It composes meta-row, heading,
+   figure, devices and stat. The feature-listing pattern stacks these.
+
+   <section class="feature">
+     <div class="feature__container">
+       <div class="meta-row">…</div>
+       <div class="heading heading--feature">…</div>
+       <div class="feature__content">
+         <div class="figure feature__figure">…</div>
+         <div class="stat">…</div>
+       </div>
+     </div>
+   </section>
+
+   feature--double holds two projects side by side, each a figure over its
+   stat: <div class="feature__project">. Their figures are
+   figure--double-left and figure--double-right.
+
+   The figure comes first in the markup, which is the order on a phone. From
+   35em the stat of a single feature sits to its left.
+
+   Needs: base.css, software's reset.css and hyperlink.css, tokens.css, grid
+   tokens, dist/tokens.components.css, meta-row.css, heading.css, devices.css,
+   figure.css, stat.css. */
+
+.feature {
+  padding: var(--section-padding-y) var(--section-padding-x);
+  background-color: var(--feature-color-background-default);
+  -webkit-backdrop-filter: blur(var(--navigation-background-blur));
+  backdrop-filter: blur(var(--navigation-background-blur));
+}
+
+.feature__container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--feature-spacing-gap-y-gap);
+  inline-size: 100%;
+  min-inline-size: min(var(--container-min-width), 100%);
+  max-inline-size: var(--container-max-width);
+  margin-inline: auto;
+}
+
+.feature__content {
+  display: grid;
+  grid-template-columns: repeat(var(--container-columns), minmax(0, 1fr));
+  gap: var(--spacing-gap-3xlg) var(--container-gap-x);
+  align-items: start;
+}
+
+.feature__content > * {
+  grid-column: 1 / -1;
+}
+
+.feature--double .feature__content {
+  row-gap: var(--feature-spacing-mobile-content-gap);
+}
+
+.feature__project {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-md);
+  min-inline-size: 0;
+}
+
+@media (min-width: 35em) {
+  .feature__content > .feature__figure {
+    grid-area: 1 / 5 / auto / -1;
+  }
+
+  .feature__content > .stat {
+    grid-area: 1 / 2 / auto / 5;
+  }
+
+  .feature--double .feature__content > .feature__project {
+    grid-column: span 4;
+  }
+
+  .feature__project {
+    gap: var(--spacing-gap-3xlg);
+  }
+}
+
+@media (min-width: 60em) {
+  .feature__content > .feature__figure {
+    grid-column: 7 / -1;
+  }
+
+  .feature__content > .stat {
+    grid-column: 2 / 7;
+  }
+
+  .feature--double .feature__content > .feature__project {
+    grid-column: span 6;
+  }
+}

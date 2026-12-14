@@ -1,0 +1,50 @@
+/* content-section: one section of a case study. It places headings and media
+   on the grid and nothing in it moves.
+
+   <section class="content-section">
+     <div class="content-section__container">
+       <div class="heading heading--heading-2">…</div>
+       <div class="heading heading--heading-3">…</div>
+       <figure class="media">…</figure>
+     </div>
+   </section>
+
+   Headings start their own words in from the edge. Media starts where
+   heading-3 does: column 3 from 35em, column 5 from 60em.
+
+   Needs: base.css, software's reset.css, tokens.css, grid tokens,
+   dist/tokens.components.css, heading.css, media.css. */
+
+.content-section {
+  padding: var(--section-padding-y) var(--section-padding-x);
+  background-color: var(--content-section-color-background-default);
+  backdrop-filter: blur(calc(var(--navigation-background-blur) / 2));
+}
+
+.content-section__container {
+  display: grid;
+  grid-template-columns: repeat(var(--container-columns), minmax(0, 1fr));
+  gap: var(--container-gap-y) var(--container-gap-x);
+  max-inline-size: var(--container-max-width);
+  margin-inline: auto;
+}
+
+.content-section__container > * {
+  grid-column: 1 / -1;
+}
+
+.content-section .media__caption {
+  color: var(--content-section-color-content-caption);
+}
+
+@media (min-width: 35em) {
+  .content-section__container > .media {
+    grid-column: 3 / -1;
+  }
+}
+
+@media (min-width: 60em) {
+  .content-section__container > .media {
+    grid-column: 5 / -1;
+  }
+}

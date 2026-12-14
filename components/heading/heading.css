@@ -1,4 +1,4 @@
-/* heading: the hero's words. Three kinds, matching the Figma component.
+/* heading: a section's words. Seven kinds, matching the Figma components.
 
    <div class="heading heading--hero-index">
      <h1 class="heading__headline">Simple. Considered. Timeless.</h1>
@@ -14,7 +14,31 @@
      <p class="heading__supporting-text">…</p>
    </div>
 
-   Below 35em the large headline steps down to its mobile role.
+   <div class="heading heading--feature">
+     <h2 class="heading__headline">…</h2>
+     <p class="heading__supporting-text">…</p>
+   </div>
+
+   <div class="heading heading--section">
+     <h2 class="heading__headline">…</h2>
+     <p class="heading__supporting-text">…</p>
+   </div>
+
+   <div class="heading heading--heading-2">
+     <h2 class="heading__headline">
+       <span class="heading__text">…</span>
+       <svg class="heading__icon" aria-hidden="true"><use href="…#swiss-arrow-down-left"></use></svg>
+     </h2>
+     <div class="heading__supporting-text"><p>…</p><p>…</p></div>
+   </div>
+
+   <div class="heading heading--heading-3">
+     <h3 class="heading__headline">…</h3>
+     <div class="heading__supporting-text"><p>…</p><p>…</p></div>
+   </div>
+
+   Below 35em the case study headline steps down a size. The index headline
+   scales with the screen.
 
    Needs: base.css, tokens.css, grid tokens, dist/tokens.components.css. */
 
@@ -42,13 +66,12 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--content-spacing-content-gap-y);
+  gap: var(--content-section-spacing-content-gap-y);
 }
 
-.heading--hero-index .heading__headline,
 .heading--hero-case-study .heading__headline {
-  font: var(--headline-default-mobile);
-  letter-spacing: var(--headline-default-mobile-tracking);
+  font: var(--headline-lg-mobile);
+  letter-spacing: var(--headline-lg-mobile-tracking);
 }
 
 /* The index headline takes one word a line: its box is as narrow as its
@@ -59,7 +82,19 @@
   padding-block-start: var(--hero-spacing-hero-index-padding-top);
 }
 
+/* The index headline has a type style of its own, the one that isn't a system
+   role. Its size follows the screen, filling the column on phones and stopping
+   at 72. 0.144 is what lets "CONSIDERED." fit; a longer word needs a smaller
+   number. Line height and tracking scale with the size. */
+
 .heading--hero-index .heading__headline {
+  --hero-index-headline:
+    var(--typography-display-default-font-weight)
+    min(var(--typography-font-size-72), (100vw - var(--section-padding-x) * 2) * 0.144) / 1.12
+    var(--typography-display-default-font-family);
+  --hero-index-headline-tracking: -0.028em;
+  font: var(--hero-index-headline);
+  letter-spacing: var(--hero-index-headline-tracking);
   inline-size: min-content;
   text-transform: uppercase;
 }
@@ -81,8 +116,160 @@
   letter-spacing: var(--title-sm-tracking);
 }
 
+/* The headings inside a section take the heading's own tokens, not the
+   section's. They're content-section/* tokens, the same
+   as the Figma names. */
+
+/* A feature's headline and line, held to part of the row. */
+
+.heading--feature {
+  display: grid;
+  grid-template-columns: repeat(var(--container-columns), minmax(0, 1fr));
+  gap: var(--spacing-gap-md) var(--container-gap-x);
+}
+
+.heading--feature > * {
+  grid-column: 1 / -1;
+}
+
+.heading--feature .heading__headline {
+  color: var(--content-section-color-content-headline);
+  font: var(--headline-default-mobile);
+  letter-spacing: var(--headline-default-mobile-tracking);
+}
+
+.heading--feature .heading__supporting-text {
+  color: var(--content-section-color-content-supporting-text);
+  text-wrap: balance;
+}
+
+/* The heading over a list of work. It runs the full row until the desktop
+   grid, then sits one column in. */
+
+.heading--section {
+  display: grid;
+  grid-template-columns: repeat(var(--container-columns), minmax(0, 1fr));
+  gap: var(--spacing-gap-md) var(--container-gap-x);
+}
+
+.heading--section > * {
+  grid-column: 1 / -1;
+}
+
+.heading--section .heading__headline {
+  color: var(--content-section-color-content-headline);
+  font: var(--headline-default-mobile);
+  letter-spacing: var(--headline-default-mobile-tracking);
+}
+
+.heading--section .heading__supporting-text {
+  color: var(--content-section-color-content-supporting-text);
+  font: var(--body-default);
+  letter-spacing: var(--body-default-tracking);
+  text-wrap: balance;
+}
+
+/* The two headings inside a content section. heading-2 sits on a rule with
+   an arrow at its end. heading-3 starts further in. Their paragraphs pair up
+   from 35em and stack below it. */
+
+.heading--heading-2,
+.heading--heading-3 {
+  display: grid;
+  grid-template-columns: repeat(var(--container-columns), minmax(0, 1fr));
+  gap: var(--container-gap-y) var(--container-gap-x);
+}
+
+.heading--heading-2 > *,
+.heading--heading-3 > * {
+  grid-column: 1 / -1;
+}
+
+.heading--heading-2 .heading__headline,
+.heading--heading-3 .heading__headline {
+  color: var(--content-section-color-content-headline);
+}
+
+.heading--heading-2 .heading__headline {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--container-gap-x);
+  padding-block-end: var(--content-section-spacing-headline-padding-bottom);
+  border-block-end: var(--content-section-border-width-headline-width) solid var(--content-section-color-border-headline-default);
+  font: var(--headline-sm);
+  letter-spacing: var(--headline-sm-tracking);
+}
+
+/* The arrow centres on the headline's last line. */
+
+.heading__icon {
+  flex: none;
+  inline-size: var(--spacing-24);
+  aspect-ratio: 1;
+  margin-block-end: calc((1lh - var(--spacing-24)) / 2);
+  color: var(--content-section-color-content-accent);
+}
+
+.heading--heading-3 .heading__headline {
+  font: var(--title-sm);
+  letter-spacing: var(--title-sm-tracking);
+}
+
+.heading--heading-2 .heading__supporting-text,
+.heading--heading-3 .heading__supporting-text {
+  display: grid;
+  gap: var(--container-gap-y) var(--container-gap-x);
+  color: var(--content-section-color-content-supporting-text);
+  font: var(--body-default);
+  letter-spacing: var(--body-default-tracking);
+}
+
+.heading__supporting-text > p {
+  margin: 0;
+}
+
 @media (min-width: 35em) {
-  .heading--hero-index .heading__headline,
+  .heading--heading-2 .heading__headline {
+    display: grid;
+    grid-template-columns: subgrid;
+    font: var(--headline-default);
+    letter-spacing: var(--headline-default-tracking);
+  }
+
+  .heading--heading-2 .heading__text {
+    grid-column: 1 / span 6;
+  }
+
+  .heading--heading-2 .heading__icon {
+    grid-column: -2 / -1;
+    justify-self: end;
+  }
+
+  .heading--heading-3 .heading__headline {
+    grid-column: 3 / span 5;
+    font: var(--headline-sm);
+    letter-spacing: var(--headline-sm-tracking);
+  }
+
+  .heading--heading-3 .heading__supporting-text {
+    grid-column: 3 / -1;
+  }
+
+  .heading--heading-2 .heading__supporting-text,
+  .heading--heading-3 .heading__supporting-text {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .heading--section .heading__headline {
+    font: var(--headline-default);
+    letter-spacing: var(--headline-default-tracking);
+  }
+
+  .heading--feature > * {
+    grid-column: 1 / span 4;
+  }
+
   .heading--hero-case-study .heading__headline {
     font: var(--headline-lg);
     letter-spacing: var(--headline-lg-tracking);
@@ -90,5 +277,35 @@
 
   .heading--heading-4 > * {
     grid-column: 2 / span 5;
+  }
+}
+
+@media (min-width: 60em) {
+  .heading--heading-2 .heading__headline {
+    grid-column: 3 / -1;
+  }
+
+  .heading--heading-2 .heading__text {
+    grid-column: 1 / span 8;
+  }
+
+  .heading--heading-2 .heading__supporting-text {
+    grid-column: 5 / -1;
+  }
+
+  .heading--heading-3 .heading__headline {
+    grid-column: 5 / span 6;
+  }
+
+  .heading--heading-3 .heading__supporting-text {
+    grid-column: 5 / -1;
+  }
+
+  .heading--feature > * {
+    grid-column: 1 / span 7;
+  }
+
+  .heading--section > * {
+    grid-column: 2 / span 7;
   }
 }

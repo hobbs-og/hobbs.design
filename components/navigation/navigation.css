@@ -25,7 +25,7 @@
    dist/tokens.components.css. The switch comes from software's switch.css. */
 
 .navigation {
-  --navigation-panel-top: calc(var(--navigation-spacing-padding-y) * 2 + var(--spacing-48));
+  --navigation-panel-top: calc(var(--navigation-spacing-padding-y) * 2 + var(--typography-title-sm-line-height));
   position: sticky;
   inset-block-start: 0;
   /* Above the page's floating and blurred layers, which would otherwise
@@ -113,8 +113,6 @@
 .navigation__toggle {
   display: none;
   place-items: center;
-  min-inline-size: var(--spacing-48);
-  min-block-size: var(--spacing-48);
   padding: 0;
   border: 0;
   background: none;
@@ -122,31 +120,31 @@
   cursor: pointer;
 }
 
-/* The icon is three bars. They stack in one cell and sit a step above and
-   below the middle. Open, the top and bottom bars meet in the middle and turn
+/* The icon is three bars, in the proportions of the list icon in the mobile
+   navigation frame. They stack in one cell, above, on and below the middle. Open, the top and bottom bars meet in the middle and turn
    into the two strokes of an X while the middle one fades. */
 
 .navigation__toggle-icon {
   display: grid;
   place-items: center;
-  inline-size: var(--spacing-24);
+  inline-size: var(--spacing-16);
   aspect-ratio: 1;
 }
 
 .navigation__toggle-bar {
   grid-area: 1 / 1;
   inline-size: 100%;
-  border-block-start: var(--spacing-2) solid currentColor;
+  border-block-start: calc(var(--spacing-16) * 13 / 144) solid currentColor;
   border-radius: var(--border-radius-round);
   transition: translate var(--motion-duration-sm), rotate var(--motion-duration-sm), opacity var(--motion-duration-sm);
 }
 
 .navigation__toggle-bar:nth-child(1) {
-  translate: 0 calc(var(--spacing-8) * -1);
+  translate: 0 calc(var(--spacing-16) * -13 / 36);
 }
 
 .navigation__toggle-bar:nth-child(3) {
-  translate: 0 var(--spacing-8);
+  translate: 0 calc(var(--spacing-16) * 13 / 36);
 }
 
 .navigation:has(.navigation__panel:popover-open) .navigation__toggle-bar:nth-child(1) {

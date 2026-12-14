@@ -1,0 +1,33 @@
+/* media: an image with its caption, matching the Figma component. It fills
+   the width it's given; whatever holds it decides where it sits.
+
+   <figure class="media">
+     <img class="media__image" src="…" alt="…" width="…" height="…">
+     <figcaption class="media__caption">…</figcaption>
+   </figure>
+
+   Needs: base.css, software's reset.css, tokens.css, dist/tokens.components.css. */
+
+.media {
+  display: flex;
+  flex-direction: column;
+  gap: var(--media-spacing-gap);
+  margin: 0;
+}
+
+/* The shape is Figma geometry. A taller screenshot keeps its top. */
+
+.media__image {
+  align-self: stretch;
+  max-inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 498.59 / 295.22;
+  object-fit: cover;
+  object-position: top;
+}
+
+.media__caption {
+  color: var(--media-color-content-caption);
+  font: var(--meta-default);
+  letter-spacing: var(--meta-default-tracking);
+}

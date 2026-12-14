@@ -2,7 +2,7 @@
 // component CSS actually reads, plus whatever those resolve through.
 // Everything else in the vendored token files stays out of the new build.
 //
-// Reads:  components/**/*.css (not tokens.css), vendor/software/components/switch.css
+// Reads:  components/**/*.css (not tokens.css), vendor/software/components/switch.css and hyperlink.css
 // From:   vendor/software-next/tokens.css, dist/tokens.components.css
 //
 // software-next is the shared tokens built from the hobbs-og/software sync
@@ -21,7 +21,7 @@ const walk = (dir) => readdirSync(dir).flatMap((f) => {
   return statSync(p).isDirectory() ? walk(p) : p.endsWith('.css') && f !== 'tokens.css' ? [p] : [];
 });
 
-const usedFiles = [...walk(join(root, 'components')), join(root, 'vendor/software/components/switch.css')];
+const usedFiles = [...walk(join(root, 'components')), join(root, 'vendor/software/components/switch.css'), join(root, 'vendor/software/components/hyperlink.css')];
 const sources = ['vendor/software-next/tokens.css', 'dist/tokens.components.css'];
 
 const parse = (css) => {

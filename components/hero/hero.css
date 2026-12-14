@@ -1,4 +1,4 @@
-/* hero: the top of a page. It composes meta-row, heading and devices.
+/* hero: the top of a page. It composes meta-row, heading, list and devices.
 
    <section class="hero hero--index">
      <div class="hero__container">
@@ -13,16 +13,13 @@
 
    <section class="hero hero--case-study">
      <div class="hero__container">
-       <div class="hero__intro">
-         <p class="hero__label">Client</p>
+       <div class="hero__copy">
          <div class="heading heading--hero-case-study">…</div>
+         <div class="hero__meta">
+           <div class="list list--meta">…</div>
+         </div>
        </div>
-       <dl class="hero__meta">
-         <div class="hero__fact"><dt>Focus</dt><dd>…</dd></div>
-       </dl>
-       <div class="hero__devices">
-         <div class="devices devices--laptop-pair">…</div>
-       </div>
+       <div class="devices devices--laptop-pair">…</div>
      </div>
    </section>
 
@@ -32,7 +29,7 @@
    together. The type never moves.
 
    Needs: base.css, software's reset.css, tokens.css, grid tokens,
-   dist/tokens.components.css, background.css, meta-row.css, heading.css, devices.css. */
+   dist/tokens.components.css, background.css, meta-row.css, heading.css, list.css, devices.css. */
 
 .hero {
   padding: var(--section-padding-y) var(--section-padding-x);
@@ -56,7 +53,7 @@
 .hero--index .hero__container {
   display: flex;
   flex-direction: column;
-  gap: var(--container-gap-y);
+  gap: var(--hero-spacing-gap-y);
 }
 
 .hero--index::after {
@@ -90,57 +87,25 @@
   }
 }
 
-/* Case study */
+/* Case study: the words and facts, then the screens. */
 
 .hero--case-study .hero__container {
-  display: grid;
-  grid-template-areas:
-    "intro"
-    "meta"
-    "devices";
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--container-gap-y);
-}
-
-.hero__intro {
-  grid-area: intro;
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-gap-lg);
+  gap: var(--container-gap-x);
+}
+
+.hero__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hero-spacing-gap-y);
 }
 
 .hero__meta {
-  grid-area: meta;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--container-gap-y) var(--container-gap-x);
-  margin: 0;
-}
-
-.hero__devices {
-  grid-area: devices;
-}
-
-.hero__fact {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-gap-sm);
-}
-
-.hero__label,
-.hero__fact dt {
-  margin: 0;
-  color: var(--hero-color-content-meta-primary);
-  font: var(--meta-sm);
-  letter-spacing: var(--meta-sm-tracking);
-  text-transform: var(--meta-sm-case);
-}
-
-.hero__fact dd {
-  margin: 0;
-  color: var(--hero-color-content-meta-default);
-  font: var(--body-sm);
-  letter-spacing: var(--body-sm-tracking);
+  align-items: start;
+  gap: var(--container-gap-x);
 }
 
 @media (min-width: 35em) {
@@ -153,19 +118,11 @@
   }
 
   .hero--case-study .hero__container {
-    grid-template-areas:
-      "intro devices"
-      "meta meta";
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: center;
-  }
-
-  .hero__intro {
-    gap: var(--container-gap-y);
+    gap: var(--hero-spacing-gap-y);
   }
 
   .hero__meta {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -180,14 +137,9 @@
   }
 
   .hero--case-study .hero__container {
-    grid-template-areas:
-      "intro devices"
-      "meta devices";
-    grid-template-rows: auto 1fr;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
-  }
-
-  .hero__meta {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--container-gap-x);
   }
 }

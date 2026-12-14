@@ -1,0 +1,115 @@
+/* figure: a screen group over a right triangle. Three kinds, matching the
+   Figma component. Any devices preset goes in any of them.
+
+   <div class="figure">                      triangle at the end
+     <div class="devices devices--laptop">…</div>
+   </div>
+   <div class="figure figure--double-left">  drawn for the first of a pair
+     <div class="devices devices--phone-fan">…</div>
+   </div>
+   <div class="figure figure--double-right"> triangle at the start
+     <div class="devices devices--laptop-plus-tablet">…</div>
+   </div>
+
+   It fills the width it's given and keeps its shape.
+
+   Needs: base.css, software's reset.css, tokens.css,
+   dist/tokens.components.css, devices.css. */
+
+/* Triangle widths are Figma geometry, each a share of the figure. The
+   hypotenuse runs at 45 degrees and the figure cuts off what rises above
+   it. */
+
+.figure {
+  --triangle-width: 73.46%;
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  padding: var(--spacing-padding-lg);
+  overflow: clip;
+}
+
+.figure::before {
+  content: "";
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  inline-size: var(--triangle-width);
+  aspect-ratio: 1;
+  background-color: var(--feature-color-figure-accent);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+/* An arrangement taller than the figure narrows until it fits inside the
+   padding. 100cqi is the width between the paddings, so the sum below is the
+   height between them. */
+
+.figure .devices {
+  align-self: center;
+  inline-size: min(100%, calc(((100cqi + 2 * var(--spacing-padding-lg)) * 9 / 16 - 2 * var(--spacing-padding-lg)) * var(--devices-ratio)));
+}
+
+.figure--double-left {
+  --triangle-width: 65.74%;
+}
+
+.figure--double-right {
+  --triangle-width: 64.51%;
+}
+
+.figure--double-right::before {
+  inset-inline: 0 auto;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+/* Figma draws the triangle in difference, which only deepens the orange over
+   a dark page. Over a light page it would turn it cyan, so light keeps the
+   plain fill. */
+
+[data-theme="dark"] .figure::before {
+  mix-blend-mode: difference;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .figure::before {
+    mix-blend-mode: difference;
+  }
+}
+
+.figure .devices__layer {
+  mix-blend-mode: luminosity;
+}
+
+/* As the figure crosses the screen, every triangle's edge travels up and to
+   the left. Halfway up it is the drawn size. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .figure::before {
+      transform-origin: bottom right;
+      animation: figure-wedge linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+
+    /* This one fills above its edge, so it shrinks toward its own corner to
+       send the edge the same way as the others. */
+    .figure--double-right::before {
+      transform-origin: top left;
+      animation-direction: reverse;
+    }
+  }
+}
+
+@keyframes figure-wedge {
+  from {
+    scale: 0.84;
+  }
+  to {
+    scale: 1.16;
+  }
+}

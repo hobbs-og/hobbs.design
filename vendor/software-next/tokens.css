@@ -226,6 +226,7 @@
   --color-content-link-hover: var(--color-role-light-content-link-hover);
   --color-content-list-header: var(--color-role-light-content-headline);
   --color-content-list-items: var(--color-role-light-content-default);
+  --color-content-list-items-emphasized: var(--color-role-light-content-emphasized);
   --color-content-meta: var(--color-role-light-content-headline);
   --color-content-meta-primary: var(--color-role-light-content-headline-brand);
   --color-content-subtitle: var(--color-role-light-content-subtitle);
@@ -1042,6 +1043,7 @@
     --color-content-link-hover: var(--color-role-dark-content-link-hover);
     --color-content-list-header: var(--color-role-dark-content-headline);
     --color-content-list-items: var(--color-role-dark-content-default);
+    --color-content-list-items-emphasized: var(--color-role-dark-content-emphasized);
     --color-content-meta: var(--color-role-dark-content-headline);
     --color-content-meta-primary: var(--color-role-dark-content-headline-brand);
     --color-content-subtitle: var(--color-role-dark-content-subtitle);
@@ -1111,6 +1113,7 @@
   --color-content-link-hover: var(--color-role-dark-content-link-hover);
   --color-content-list-header: var(--color-role-dark-content-headline);
   --color-content-list-items: var(--color-role-dark-content-default);
+  --color-content-list-items-emphasized: var(--color-role-dark-content-emphasized);
   --color-content-meta: var(--color-role-dark-content-headline);
   --color-content-meta-primary: var(--color-role-dark-content-headline-brand);
   --color-content-subtitle: var(--color-role-dark-content-subtitle);
@@ -1292,7 +1295,7 @@
   --typography-display-default-mobile-font-size: var(--typography-font-size-40);
   --typography-display-default-mobile-font-weight: var(--typography-font-weight-700);
   --typography-display-default-mobile-line-height: var(--typography-line-height-48);
-  --typography-display-default-font-weight: var(--typography-font-weight-700);
+  --typography-display-default-font-weight: var(--typography-font-weight-400);
   --typography-display-default-letter-spacing: var(--typography-letter-spacing-minus-2);
   --typography-display-emphasized-mobile-font-family: var(--typography-font-family-headline);
   --typography-display-emphasized-mobile-font-size: var(--typography-font-size-56);
@@ -1302,9 +1305,7 @@
   --typography-display-emphasized-font-size: var(--typography-font-size-96);
   --typography-display-emphasized-font-weight: var(--typography-font-weight-900);
   --typography-display-emphasized-line-height: var(--typography-line-height-96);
-  --typography-display-sm-mobile-font-size: var(--typography-font-size-56);
-  --typography-display-sm-mobile-font-weight: 200;
-  --typography-display-sm-mobile-line-height: var(--typography-line-height-64);
+  --typography-display-sm-mobile-font-weight: var(--typography-font-weight-700);
   --typography-display-sm-font-size: var(--typography-font-size-64);
   --typography-display-sm-font-weight: var(--typography-font-weight-500);
   --typography-display-sm-line-height: var(--typography-line-height-72);
@@ -1327,10 +1328,11 @@
   --typography-headline-lg-mobile-font-weight: var(--typography-font-weight-400);
   --typography-headline-lg-mobile-line-height: var(--typography-line-height-40);
   --typography-headline-lg-font-weight: var(--typography-font-weight-400);
+  --typography-headline-lg-letter-spacing: var(--typography-letter-spacing-minus-1);
   --typography-headline-sm-mobile-font-size: var(--typography-font-size-32);
   --typography-headline-sm-mobile-font-weight: var(--typography-font-weight-700);
   --typography-headline-sm-mobile-line-height: var(--typography-line-height-40);
-  --typography-headline-sm-font-weight: var(--typography-font-weight-600);
+  --typography-headline-sm-font-weight: var(--typography-font-weight-400);
   --typography-label-lg-font-size: var(--typography-font-size-18);
   --typography-label-lg-font-weight: var(--typography-font-weight-700);
   --typography-label-lg-line-height: var(--typography-line-height-24);

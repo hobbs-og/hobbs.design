@@ -1,0 +1,11 @@
+<!-- The arrow from the hyperlink cta in portfolio-components. Same paths,
+     turned 90 degrees as Figma turns it, filled with the link's own color. -->
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 12 12">
+    <g transform="rotate(90 6 6)" fill="currentColor">
+      <path d="M0 12V0H1V12H0Z"/>
+      <path d="M0 0L12 0V1H0V0Z"/>
+      <path d="M0.707 0.008L11.82 11.12L11.113 11.827L0 0.715L0.707 0.008Z"/>
+    </g>
+  </symbol>
+</svg>

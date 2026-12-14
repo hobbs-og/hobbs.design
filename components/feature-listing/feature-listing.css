@@ -1,0 +1,39 @@
+/* feature-listing: the work on the index. A section heading, then one
+   feature per piece of work.
+
+   <section class="feature-listing" aria-labelledby="work-title">
+     <div class="feature-listing__container">
+       <div class="heading heading--section">…</div>
+       <section class="feature">…</section>
+       <section class="feature feature--double">…</section>
+     </div>
+   </section>
+
+   The listing draws the fill, blur and padding once, so the features inside
+   drop their own. The page's wedge shows through faintly.
+
+   Needs: everything feature.css needs, then feature.css. */
+
+.feature-listing {
+  padding: var(--section-padding-x);
+  background-color: var(--color-background-default-blur);
+  -webkit-backdrop-filter: blur(calc(var(--navigation-background-blur) / 2));
+  backdrop-filter: blur(calc(var(--navigation-background-blur) / 2));
+}
+
+.feature-listing__container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-3xlg);
+  inline-size: 100%;
+  min-inline-size: min(var(--container-min-width), 100%);
+  max-inline-size: var(--container-max-width);
+  margin-inline: auto;
+}
+
+.feature-listing .feature {
+  padding: 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}

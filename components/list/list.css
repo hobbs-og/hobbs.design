@@ -1,0 +1,95 @@
+/* list: short items with a marker, under an optional heading. Two kinds,
+   matching the Figma lists.
+
+   <div class="list list--unordered">
+     <h3 class="list__heading">…</h3>
+     <ul class="list__items">
+       <li class="list__item">…</li>
+     </ul>
+   </div>
+
+   <div class="list list--meta">
+     <p class="list__heading">Focus</p>
+     <ul class="list__items">
+       <li class="list__item list__item--emphasized">Design tokens</li>
+     </ul>
+   </div>
+
+   The marker is a triangle. To use an icon instead, put it first in the item:
+
+     <li class="list__item"><svg class="list__icon" aria-hidden="true">…</svg>…</li>
+
+   Either one takes --list-icon-size, 16 unless a use sets another:
+
+     .my-section .list { --list-icon-size: var(--spacing-24); }
+
+   Needs: base.css, software's reset.css, tokens.css, dist/tokens.components.css. */
+
+.list {
+  --list-icon-size: var(--spacing-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--lists-spacing-gap-default);
+}
+
+.list--meta {
+  gap: var(--lists-spacing-gap-meta);
+}
+
+.list__heading {
+  margin: 0;
+  color: var(--lists-color-content-heading-default);
+  font: var(--label-lg);
+  letter-spacing: var(--label-lg-tracking);
+  text-wrap: balance;
+}
+
+.list--meta .list__heading {
+  color: var(--lists-color-content-heading-meta);
+  font: var(--meta-sm);
+  letter-spacing: var(--meta-sm-tracking);
+  text-transform: var(--meta-sm-case);
+}
+
+.list__items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lists-spacing-list-items-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Baseline alignment sits the marker on the first line of text. */
+
+.list__item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--lists-spacing-list-items-gap);
+  color: var(--lists-color-content-list-items-default);
+  font: var(--body-sm);
+  letter-spacing: var(--body-sm-tracking);
+  text-wrap: balance;
+}
+
+.list__item--emphasized {
+  color: var(--lists-color-content-list-items-emphasized);
+}
+
+.list__item::before,
+.list__icon {
+  flex: none;
+  inline-size: var(--list-icon-size);
+  aspect-ratio: 1;
+  color: var(--lists-color-content-list-items-item-marker);
+}
+
+.list__item::before {
+  content: "";
+  background-color: currentColor;
+  clip-path: polygon(0 100%, 50% 50%, 50% 100%);
+}
+
+.list__item:has(> .list__icon)::before {
+  content: none;
+}

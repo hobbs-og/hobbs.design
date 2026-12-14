@@ -1,5 +1,7 @@
 /* devices: a layered group of screens. Layers are placed and sized as a share
-   of the group, so the composition holds at any width.
+   of the group, so the composition holds at any width. It stands on its own:
+   put it in a figure or anywhere else an image goes. Each arrangement names
+   its shape in --devices-ratio, for a parent that needs to fit it.
 
    <div class="devices devices--collage">
      <img class="devices__layer" …>   laptop
@@ -10,6 +12,10 @@
    </div>
 
    <div class="devices devices--laptop-pair">  two laptops  </div>
+   <div class="devices devices--laptop">  one laptop  </div>
+   <div class="devices devices--laptop-plus-tablet">  laptop, tablet, phone  </div>
+   <div class="devices devices--laptop-plus-phones">  laptop, two phones  </div>
+   <div class="devices devices--phone-fan">  three or four phones  </div>
 
    The collage is drawn in luminosity, so it takes its color from whatever is
    behind it: orange over the stripe, gray on the dark page. Nothing between a
@@ -19,7 +25,8 @@
    Motion, only when the reader hasn't asked for less of it:
    - float: every layer drifts a few pixels on its own clock
    - depth: where the browser has scroll timelines, nearer layers move
-     further as the page scrolls
+     further as the page scrolls. The hero's presets drift down over the
+     first screen, the feature's rise as they cross the screen
    The numbers on each layer are starting points, to be tuned by eye.
 
    Needs: base.css, software's reset.css, tokens.css.
@@ -29,6 +36,7 @@
 
 .devices {
   position: relative;
+  aspect-ratio: var(--devices-ratio);
 }
 
 /* The composition is the one place an image gets a width. */
@@ -43,7 +51,7 @@
    --depth: 1 is furthest back. */
 
 .devices--collage {
-  aspect-ratio: 1172 / 626;
+  --devices-ratio: 1172 / 626;
 }
 
 .devices--collage .devices__layer {
@@ -105,14 +113,35 @@
   --float-start: 2.40;
 }
 
+/* The arrangements below are the devices component in Figma. Each is drawn
+   at 536 by 317, and positions and widths are shares of that. Each layer floats on its own clock and also
+   travels its own distance as it crosses the screen. */
+
+.devices--laptop {
+  --devices-ratio: 536 / 317;
+}
+
+.devices--laptop .devices__layer:nth-child(1) {
+  inset-inline-start: 0;
+  inset-block-start: 0.77%;
+  inline-size: 100%;
+  --depth: 1.60;
+  --float-x: var(--spacing-2);
+  --float-y: var(--spacing-4);
+  --float-time: 17.60;
+  --float-start: 0;
+}
+
+/* Two laptops, the second lower and in front. */
+
 .devices--laptop-pair {
-  aspect-ratio: 648 / 383;
+  --devices-ratio: 536 / 317;
 }
 
 .devices--laptop-pair .devices__layer:nth-child(1) {
   inset-inline-start: 0;
-  inset-block-start: 0;
-  inline-size: 75.15%;
+  inset-block-start: 0.66%;
+  inline-size: 75.18%;
   --depth: 0.80;
   --float-x: var(--spacing-2);
   --float-y: var(--spacing-4);
@@ -121,14 +150,177 @@
 }
 
 .devices--laptop-pair .devices__layer:nth-child(2) {
-  inset-inline-start: 16.98%;
-  inset-block-start: 16.71%;
-  inline-size: 83.02%;
+  inset-inline-start: 16.9%;
+  inset-block-start: 17.56%;
+  inline-size: 83.1%;
   --depth: 1.60;
   --float-x: var(--spacing-4);
   --float-y: var(--spacing-4);
   --float-time: 12.80;
   --float-start: 5.60;
+}
+
+/* Laptop at the back, tablet at the end, phone at the start. */
+
+.devices--laptop-plus-tablet {
+  --devices-ratio: 536 / 317;
+}
+
+.devices--laptop-plus-tablet .devices__layer:nth-child(1) {
+  inset-inline-start: 2.63%;
+  inset-block-start: 0;
+  inline-size: 94.74%;
+  --depth: 0.80;
+  --float-x: var(--spacing-2);
+  --float-y: var(--spacing-4);
+  --float-time: 17.60;
+  --float-start: 0;
+}
+
+.devices--laptop-plus-tablet .devices__layer:nth-child(2) {
+  inset-inline-start: 59.06%;
+  inset-block-start: 7%;
+  inline-size: 39.8%;
+  --depth: 1.60;
+  --float-x: var(--spacing-4);
+  --float-y: var(--spacing-4);
+  --float-time: 15.20;
+  --float-start: 8.80;
+}
+
+.devices--laptop-plus-tablet .devices__layer:nth-child(3) {
+  inset-inline-start: 0.59%;
+  inset-block-start: 35.18%;
+  inline-size: 18.9%;
+  --depth: 2.40;
+  --float-x: var(--spacing-4);
+  --float-y: var(--spacing-8);
+  --float-time: 11.20;
+  --float-start: 4.00;
+}
+
+/* Laptop at the back, two phones at the end. */
+
+.devices--laptop-plus-phones {
+  --devices-ratio: 536 / 317;
+}
+
+.devices--laptop-plus-phones .devices__layer:nth-child(1) {
+  inset-inline-start: 2.63%;
+  inset-block-start: 0;
+  inline-size: 94.74%;
+  --depth: 0.80;
+  --float-x: var(--spacing-2);
+  --float-y: var(--spacing-4);
+  --float-time: 17.60;
+  --float-start: 0;
+}
+
+.devices--laptop-plus-phones .devices__layer:nth-child(2) {
+  inset-inline-start: 83.41%;
+  inset-block-start: 44.77%;
+  inline-size: 16.1%;
+  --depth: 1.60;
+  --float-x: var(--spacing-4);
+  --float-y: var(--spacing-4);
+  --float-time: 15.20;
+  --float-start: 8.80;
+}
+
+.devices--laptop-plus-phones .devices__layer:nth-child(3) {
+  inset-inline-start: 56.57%;
+  inset-block-start: 35.18%;
+  inline-size: 18.9%;
+  --depth: 2.40;
+  --float-x: var(--spacing-4);
+  --float-y: var(--spacing-8);
+  --float-time: 11.20;
+  --float-start: 4.00;
+}
+
+/* Three phones: start, end, then the front one between them. */
+
+.devices--phone-fan {
+  --devices-ratio: 536 / 317;
+}
+
+.devices--phone-fan .devices__layer:nth-child(1) {
+  inset-inline-start: 1.41%;
+  inset-block-start: 7.49%;
+  inline-size: 23.42%;
+  --depth: 0.80;
+  --float-x: var(--spacing-2);
+  --float-y: var(--spacing-4);
+  --float-time: 16.80;
+  --float-start: 0;
+}
+
+.devices--phone-fan .devices__layer:nth-child(2) {
+  inset-inline-start: 72.16%;
+  inset-block-start: 5.95%;
+  inline-size: 26.28%;
+  --depth: 1.60;
+  --float-x: var(--spacing-4);
+  --float-y: var(--spacing-4);
+  --float-time: 12.00;
+  --float-start: 2.40;
+}
+
+.devices--phone-fan .devices__layer:nth-child(3) {
+  inset-inline-start: 31.65%;
+  inset-block-start: -0.09%;
+  inline-size: 29.14%;
+  --depth: 2.40;
+  --float-x: var(--spacing-4);
+  --float-y: var(--spacing-8);
+  --float-time: 11.20;
+  --float-start: 4.00;
+}
+
+/* A fourth phone switches the slots. */
+
+.devices--phone-fan:has(> :nth-child(4)) .devices__layer:nth-child(1) {
+  inset-inline-start: 0.97%;
+  inset-block-start: 6.17%;
+  inline-size: 21.3%;
+  --depth: 0.80;
+  --float-x: var(--spacing-2);
+  --float-y: var(--spacing-4);
+  --float-time: 16.80;
+  --float-start: 0;
+}
+
+.devices--phone-fan:has(> :nth-child(4)) .devices__layer:nth-child(2) {
+  inset-inline-start: 74.8%;
+  inset-block-start: 6.87%;
+  inline-size: 24.17%;
+  --depth: 1.60;
+  --float-x: var(--spacing-4);
+  --float-y: var(--spacing-4);
+  --float-time: 12.00;
+  --float-start: 2.40;
+}
+
+.devices--phone-fan:has(> :nth-child(4)) .devices__layer:nth-child(3) {
+  inset-inline-start: 19.1%;
+  inset-block-start: 3.5%;
+  inline-size: 27.12%;
+  --depth: 2.40;
+  --float-x: var(--spacing-2);
+  --float-y: var(--spacing-8);
+  --float-time: 12.80;
+  --float-start: 7.20;
+}
+
+.devices--phone-fan:has(> :nth-child(4)) .devices__layer:nth-child(4) {
+  inset-inline-start: 45.9%;
+  inset-block-start: -0.09%;
+  inline-size: 29.16%;
+  --depth: 3.20;
+  --float-x: var(--spacing-4);
+  --float-y: var(--spacing-8);
+  --float-time: 11.20;
+  --float-start: 4.00;
 }
 
 /* Float uses transform and depth uses translate, so the two add up. */
@@ -153,6 +345,24 @@
   }
 }
 
+/* A feature sits down the page, so its drift follows the layer's own trip
+   across the screen. It is at rest, as drawn, halfway up. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    :is(.devices--laptop, .devices--laptop-plus-tablet, .devices--laptop-plus-phones, .devices--phone-fan, .figure .devices--laptop-pair) .devices__layer {
+      animation:
+        devices-float calc(var(--motion-duration-xxlg) * var(--float-time)) ease-in-out infinite alternate,
+        devices-pass linear both;
+      animation-delay:
+        calc(var(--motion-duration-xxlg) * var(--float-start) * -1),
+        0s;
+      animation-timeline: auto, view();
+      animation-range: normal, cover;
+    }
+  }
+}
+
 @keyframes devices-float {
   from {
     transform: translate(calc(var(--float-x) * -1), calc(var(--float-y) * -1));
@@ -165,5 +375,14 @@
 @keyframes devices-depth {
   to {
     translate: 0 calc(var(--spacing-32) * var(--depth));
+  }
+}
+
+@keyframes devices-pass {
+  from {
+    translate: 0 calc(var(--spacing-8) * var(--depth));
+  }
+  to {
+    translate: 0 calc(var(--spacing-8) * var(--depth) * -1);
   }
 }
